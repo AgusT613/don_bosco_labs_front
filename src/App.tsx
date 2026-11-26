@@ -9,9 +9,9 @@ import { TimeLine } from './components/Home/TimeLine'
 
 function App () {
   return (
-    <div id='home' className='min-h-screen bg-slate-50 flex flex-col justify-between'>
+    <div id='home' className='min-h-screen bg-slate-50 flex flex-col justify-between overflow-x-hidden'>
       <NavBar />
-      <main className='max-w-7xl mx-auto w-full px-4 sm:px-6 pt-24 space-y-16'>
+      <main className='max-w-7xl mx-auto w-full px-3 sm:px-6 pt-20 sm:pt-24 space-y-12 sm:space-y-16'>
         <Hero />
         <About />
         <Galery />

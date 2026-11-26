@@ -102,18 +102,18 @@ export const ProfessionalPanel: React.FC = () => {
   return (
     <div className='min-h-screen bg-slate-100 flex flex-col'>
       {/* Top Header */}
-      <header className='bg-emerald-900 text-white px-6 py-4 flex items-center justify-between border-b border-emerald-800 shadow-md'>
+      <header className='bg-emerald-900 text-white px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row gap-3 sm:gap-0 items-start sm:items-center justify-between border-b border-emerald-800 shadow-md'>
         <div className='flex items-center gap-3'>
-          <div className='p-2 bg-emerald-600 rounded-xl'>
-            <Stethoscope className='w-6 h-6 text-white' />
+          <div className='p-2 bg-emerald-600 rounded-xl flex-shrink-0'>
+            <Stethoscope className='w-5 h-5 sm:w-6 sm:h-6 text-white' />
           </div>
           <div>
-            <h1 className='font-bold text-lg leading-tight'>Panel de Bioquímicos y Profesionales</h1>
+            <h1 className='font-bold text-base sm:text-lg leading-tight'>Panel de Bioquímicos y Profesionales</h1>
             <p className='text-xs text-emerald-200 font-medium'>Área Analítica y Validación de Protocolos</p>
           </div>
         </div>
 
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center justify-between w-full sm:w-auto gap-2 sm:gap-3'>
           <button
             onClick={() => navigate('/')}
             className='flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-800 text-emerald-200 text-xs font-semibold transition'

@@ -112,18 +112,18 @@ export const AdminPanel: React.FC = () => {
   return (
     <div className='min-h-screen bg-slate-100 flex flex-col'>
       {/* Top Navbar */}
-      <header className='bg-slate-900 text-white h-18 px-6 py-4 flex items-center justify-between border-b border-slate-800 shadow-md'>
+      <header className='bg-slate-900 text-white px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row gap-3 sm:gap-0 items-start sm:items-center justify-between border-b border-slate-800 shadow-md'>
         <div className='flex items-center gap-3'>
-          <div className='p-2 bg-purple-600 rounded-xl'>
-            <ShieldCheck className='w-6 h-6 text-white' />
+          <div className='p-2 bg-purple-600 rounded-xl flex-shrink-0'>
+            <ShieldCheck className='w-5 h-5 sm:w-6 sm:h-6 text-white' />
           </div>
           <div>
-            <h1 className='font-bold text-lg leading-tight'>Panel de Administración General</h1>
+            <h1 className='font-bold text-base sm:text-lg leading-tight'>Panel de Administración General</h1>
             <p className='text-xs text-purple-300 font-medium'>Don Bosco Labs • Control y Auditoría RBAC</p>
           </div>
         </div>
 
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center justify-between w-full sm:w-auto gap-2 sm:gap-3'>
           <button
             onClick={() => navigate('/')}
             className='flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition'

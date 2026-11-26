@@ -8,16 +8,14 @@ export default {
     fontFamily: {
       body: ['system-ui', 'sans-serif']
     },
-    screens: {
-      'small-mobile': { max: '280px' },
-      'large-mobile': { min: '281px', max: '425px' },
-      'big-mobile': { min: '426px', max: '600px' },
-      'top-mobile': { min: '601px', max: '768px' },
-      'bigger-devices': '769px',
-      tablet: { min: '769px', max: '1024px' },
-      desktop: { min: '1025px', max: '1280px' }
-    },
     extend: {
+      screens: {
+        'xs': '420px',
+        'small-mobile': { max: '320px' },
+        'large-mobile': { min: '321px', max: '480px' },
+        'tablet': { min: '769px', max: '1024px' },
+        'desktop': { min: '1025px', max: '1280px' }
+      },
       animation: {
         'custom-fade-in': 'fade_in .5s linear',
         'custom-fade-out': 'fade_out .25s linear'

@@ -7,20 +7,20 @@ export const Booking: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'appointment' | 'contact'>('appointment')
 
   return (
-    <section id='booking' className='py-12 scroll-mt-24'>
-      <div className='text-center max-w-xl mx-auto mb-8'>
-        <h2 className='text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight'>
+    <section id='booking' className='py-8 sm:py-12 scroll-mt-20 sm:scroll-mt-24'>
+      <div className='text-center max-w-xl mx-auto mb-6 sm:mb-8 px-2'>
+        <h2 className='text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight'>
           Atención y Gestión de Turnos
         </h2>
-        <p className='text-slate-600 text-sm md:text-base mt-2'>
+        <p className='text-slate-600 text-xs sm:text-sm md:text-base mt-2'>
           Reservá tu fecha u horario preferido o envianos tu orden médica para cotización
         </p>
 
-        {/* Botones de alternancia modernos */}
-        <div className='inline-flex p-1.5 bg-slate-200/80 rounded-xl mt-6 border border-slate-300/60 shadow-inner'>
+        {/* Botones de alternancia responsivos */}
+        <div className='inline-flex w-full sm:w-auto p-1 sm:p-1.5 bg-slate-200/80 rounded-xl mt-4 sm:mt-6 border border-slate-300/60 shadow-inner'>
           <button
             onClick={() => setActiveTab('appointment')}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-semibold transition ${
+            className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
               activeTab === 'appointment'
                 ? 'bg-white text-blue-600 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
@@ -31,19 +31,19 @@ export const Booking: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('contact')}
-            className={`flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-semibold transition ${
+            className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
               activeTab === 'contact'
                 ? 'bg-white text-blue-600 shadow-sm'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
             <MessageSquareText className='w-4 h-4' />
-            <span>Consultas y Dudas</span>
+            <span>Consultas</span>
           </button>
         </div>
       </div>
 
-      <div>
+      <div className='w-full'>
         {activeTab === 'appointment' ? <AppointmentForm /> : <ContactForm />}
       </div>
     </section>

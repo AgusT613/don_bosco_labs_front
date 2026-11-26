@@ -61,18 +61,18 @@ export const PatientPanel: React.FC = () => {
   return (
     <div className='min-h-screen bg-slate-100 flex flex-col'>
       {/* Top Header */}
-      <header className='bg-blue-900 text-white px-6 py-4 flex items-center justify-between border-b border-blue-800 shadow-md'>
+      <header className='bg-blue-900 text-white px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row gap-3 sm:gap-0 items-start sm:items-center justify-between border-b border-blue-800 shadow-md'>
         <div className='flex items-center gap-3'>
-          <div className='p-2 bg-blue-600 rounded-xl'>
-            <User className='w-6 h-6 text-white' />
+          <div className='p-2 bg-blue-600 rounded-xl flex-shrink-0'>
+            <User className='w-5 h-5 sm:w-6 sm:h-6 text-white' />
           </div>
           <div>
-            <h1 className='font-bold text-lg leading-tight'>Portal del Paciente</h1>
+            <h1 className='font-bold text-base sm:text-lg leading-tight'>Portal del Paciente</h1>
             <p className='text-xs text-blue-200 font-medium'>Don Bosco Labs • Turnos e Informes Clínicos</p>
           </div>
         </div>
 
-        <div className='flex items-center gap-3'>
+        <div className='flex items-center justify-between w-full sm:w-auto gap-2 sm:gap-3'>
           <button
             onClick={() => navigate('/')}
             className='flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-950/80 hover:bg-blue-800 text-blue-200 text-xs font-semibold transition'
