@@ -2,20 +2,36 @@ import React, { useEffect, useState } from 'react'
 import heroImage1 from '../../assets/slider/portrait-successful-mid-adult-doctor-with-crossed-arms.jpg'
 import heroImage2 from '../../assets/slider/young-asian-female-dentist-white-coat-posing-clinic-equipment.jpg'
 import heroImage3 from '../../assets/slider/doctor-s-hand-holding-stethoscope-closeup.jpg'
-import { Swiper, SwiperSlide } from 'swiper/react'
-import { Autoplay, EffectFade } from 'swiper/modules'
-import { CalendarCheck, ShieldCheck, Activity, ArrowRight, UserCheck } from 'lucide-react'
+import { CalendarCheck, ShieldCheck, ArrowRight, UserCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import 'swiper/css/effect-fade'
-import 'swiper/css'
+
+const heroImages = [
+  {
+    src: heroImage1,
+    alt: 'Bioquímico y Médicos Don Bosco Labs',
+    position: 'object-top'
+  },
+  {
+    src: heroImage2,
+    alt: 'Laboratorio de alta complejidad y equipamiento clínico',
+    position: 'object-center'
+  },
+  {
+    src: heroImage3,
+    alt: 'Diagnóstico clínico preciso y atención médica',
+    position: 'object-center'
+  }
+]
 
 export const Hero: React.FC = () => {
   const words = ['Precisión', 'Atención', 'Salud', 'Confianza']
   const [index, setIndex] = useState(0)
   const [fade, setFade] = useState(false)
+  const [activeSlide, setActiveSlide] = useState(0)
 
+  // Rotación de palabras destacadas
   useEffect(() => {
-    const intervalId = setInterval(() => {
+    const wordInterval = setInterval(() => {
       setFade(true)
       setTimeout(() => {
         setIndex((prev) => (prev + 1) % words.length)
@@ -23,48 +39,41 @@ export const Hero: React.FC = () => {
       }, 250)
     }, 2800)
 
-    return () => clearInterval(intervalId)
+    return () => clearInterval(wordInterval)
   }, [words.length])
 
-  return (
-    <section className='relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-slate-900 mt-4'>
-      {/* Slider de imágenes de fondo con oscurecimiento moderno */}
-      <div className='relative h-[560px] md:h-[620px]'>
-        <Swiper
-          loop
-          autoplay={{
-            delay: 4000,
-            disableOnInteraction: false
-          }}
-          effect='fade'
-          modules={[Autoplay, EffectFade]}
-          className='h-full w-full'
-        >
-          <SwiperSlide>
-            <img
-              className='object-cover object-top h-full w-full opacity-40'
-              src={heroImage1}
-              alt='Bioquímico y Médicos Don Bosco Labs'
-            />
-          </SwiperSlide>
-          <SwiperSlide>
-            <img
-              className='object-cover object-center h-full w-full opacity-40'
-              src={heroImage2}
-              alt='Laboratorio de alta complejidad'
-            />
-          </SwiperSlide>
-          <SwiperSlide>
-            <img
-              className='object-cover object-center h-full w-full opacity-40'
-              src={heroImage3}
-              alt='Diagnóstico clínico preciso'
-            />
-          </SwiperSlide>
-        </Swiper>
+  // Rotación suave de imágenes de fondo (evita superposición / overlapping)
+  useEffect(() => {
+    const slideInterval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroImages.length)
+    }, 4500)
 
-        {/* Gradiente sobre la imagen para contraste y estética médica moderna */}
-        <div className='absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent z-10' />
+    return () => clearInterval(slideInterval)
+  }, [])
+
+  return (
+    <section className='relative rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-slate-950 mt-4'>
+      <div className='relative h-[560px] md:h-[620px]'>
+        {/* Contenedor de imágenes de fondo con transición cross-fade pura (sin solapamiento) */}
+        <div className='absolute inset-0 overflow-hidden bg-slate-950'>
+          {heroImages.map((image, idx) => (
+            <div
+              key={idx}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                idx === activeSlide ? 'opacity-40 z-0' : 'opacity-0 -z-10 pointer-events-none'
+              }`}
+            >
+              <img
+                className={`w-full h-full object-cover ${image.position}`}
+                src={image.src}
+                alt={image.alt}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Gradiente oscuro sobre la imagen para contraste y estética médica */}
+        <div className='absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent z-10 pointer-events-none' />
 
         {/* Contenido Hero principal */}
         <div className='absolute inset-0 z-20 flex flex-col justify-center px-6 md:px-14 max-w-4xl'>
@@ -119,6 +128,20 @@ export const Hero: React.FC = () => {
               <span className='text-xs md:text-sm text-slate-400'>Pacientes anuales</span>
             </div>
           </div>
+        </div>
+
+        {/* Indicadores de diapositivas interactivos */}
+        <div className='absolute bottom-6 right-8 z-30 flex items-center gap-2'>
+          {heroImages.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setActiveSlide(idx)}
+              className={`h-2 rounded-full transition-all duration-300 ${
+                idx === activeSlide ? 'w-8 bg-blue-500' : 'w-2 bg-white/40 hover:bg-white/70'
+              }`}
+              aria-label={`Ir a diapositiva ${idx + 1}`}
+            />
+          ))}
         </div>
       </div>
     </section>
