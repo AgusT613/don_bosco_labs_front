@@ -237,27 +237,27 @@ export const AdminPanel: React.FC = () => {
 
           {/* TAB 1: USUARIOS */}
           {activeTab === 'users' && (
-            <div className='mt-6 overflow-x-auto'>
-              <table className='w-full text-left text-sm text-slate-600'>
-                <thead className='bg-slate-100 text-xs uppercase text-slate-700 font-bold border-b border-slate-200'>
+            <div className='mt-6 overflow-x-auto rounded-xl border border-slate-200/90'>
+              <table className='w-full min-w-[640px] text-left text-xs sm:text-sm text-slate-600'>
+                <thead className='bg-slate-50 text-[11px] sm:text-xs uppercase text-slate-700 font-bold border-b border-slate-200'>
                   <tr>
-                    <th className='px-4 py-3'>ID</th>
-                    <th className='px-4 py-3'>Nombre y Apellido</th>
-                    <th className='px-4 py-3'>Email</th>
-                    <th className='px-4 py-3'>DNI</th>
-                    <th className='px-4 py-3'>Rol</th>
-                    <th className='px-4 py-3'>Obra Social</th>
-                    <th className='px-4 py-3 text-right'>Acción</th>
+                    <th className='px-4 sm:px-6 py-3.5'>ID</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Nombre y Apellido</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Email</th>
+                    <th className='px-4 sm:px-6 py-3.5'>DNI</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Rol</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Obra Social</th>
+                    <th className='px-4 sm:px-6 py-3.5 text-right'>Acción</th>
                   </tr>
                 </thead>
                 <tbody className='divide-y divide-slate-100'>
                   {usersList.map((u) => (
                     <tr key={u.id} className='hover:bg-slate-50 transition'>
-                      <td className='px-4 py-3 font-semibold text-slate-800'>#{u.id}</td>
-                      <td className='px-4 py-3 font-medium text-slate-900'>{u.name} {u.surname}</td>
-                      <td className='px-4 py-3 text-slate-600'>{u.email}</td>
-                      <td className='px-4 py-3 text-slate-600'>{u.dni}</td>
-                      <td className='px-4 py-3'>
+                      <td className='px-4 sm:px-6 py-3.5 font-bold text-slate-900'>#{u.id}</td>
+                      <td className='px-4 sm:px-6 py-3.5 font-semibold text-slate-900'>{u.name} {u.surname}</td>
+                      <td className='px-4 sm:px-6 py-3.5 text-slate-600'>{u.email}</td>
+                      <td className='px-4 sm:px-6 py-3.5'>{u.dni}</td>
+                      <td className='px-4 sm:px-6 py-3.5'>
                         <span
                           className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
                             u.role === 'admin'
@@ -270,8 +270,8 @@ export const AdminPanel: React.FC = () => {
                           {u.role === 'admin' ? 'Administrador' : u.role === 'professional' ? 'Profesional' : 'Paciente'}
                         </span>
                       </td>
-                      <td className='px-4 py-3 text-slate-600'>{u.health_insurance || '-'}</td>
-                      <td className='px-4 py-3 text-right'>
+                      <td className='px-4 sm:px-6 py-3.5 text-slate-600'>{u.health_insurance || '-'}</td>
+                      <td className='px-4 sm:px-6 py-3.5 text-right'>
                         <button
                           onClick={() => handleDeleteUser(u.id)}
                           className='p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition'
@@ -289,28 +289,28 @@ export const AdminPanel: React.FC = () => {
 
           {/* TAB 2: TURNOS */}
           {activeTab === 'appointments' && (
-            <div className='mt-6 overflow-x-auto'>
-              <table className='w-full text-left text-sm text-slate-600'>
-                <thead className='bg-slate-100 text-xs uppercase text-slate-700 font-bold border-b border-slate-200'>
+            <div className='mt-6 overflow-x-auto rounded-xl border border-slate-200/90'>
+              <table className='w-full min-w-[640px] text-left text-xs sm:text-sm text-slate-600'>
+                <thead className='bg-slate-50 text-[11px] sm:text-xs uppercase text-slate-700 font-bold border-b border-slate-200'>
                   <tr>
-                    <th className='px-4 py-3'>ID</th>
-                    <th className='px-4 py-3'>Paciente</th>
-                    <th className='px-4 py-3'>DNI</th>
-                    <th className='px-4 py-3'>Estudio Solicitado</th>
-                    <th className='px-4 py-3'>Fecha y Hora</th>
-                    <th className='px-4 py-3'>Estado</th>
-                    <th className='px-4 py-3'>Cambiar Estado</th>
+                    <th className='px-4 sm:px-6 py-3.5'>ID</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Paciente</th>
+                    <th className='px-4 sm:px-6 py-3.5'>DNI</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Estudio Solicitado</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Fecha y Hora</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Estado</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Cambiar Estado</th>
                   </tr>
                 </thead>
                 <tbody className='divide-y divide-slate-100'>
                   {appointments.map((a) => (
                     <tr key={a.id} className='hover:bg-slate-50 transition'>
-                      <td className='px-4 py-3 font-semibold'>#{a.id}</td>
-                      <td className='px-4 py-3 font-medium text-slate-900'>{a.patient_name}</td>
-                      <td className='px-4 py-3'>{a.patient_dni || '-'}</td>
-                      <td className='px-4 py-3 text-slate-800 font-medium'>{a.analysis_type}</td>
-                      <td className='px-4 py-3'>{a.date.split('T')[0]} - {a.time}</td>
-                      <td className='px-4 py-3'>
+                      <td className='px-4 sm:px-6 py-3.5 font-bold'>#{a.id}</td>
+                      <td className='px-4 sm:px-6 py-3.5 font-semibold text-slate-900'>{a.patient_name}</td>
+                      <td className='px-4 sm:px-6 py-3.5'>{a.patient_dni || '-'}</td>
+                      <td className='px-4 sm:px-6 py-3.5 text-slate-800 font-semibold'>{a.analysis_type}</td>
+                      <td className='px-4 sm:px-6 py-3.5'>{a.date.split('T')[0]} - {a.time}</td>
+                      <td className='px-4 sm:px-6 py-3.5'>
                         <span
                           className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
                             a.status === 'confirmado'
@@ -325,11 +325,11 @@ export const AdminPanel: React.FC = () => {
                           {a.status}
                         </span>
                       </td>
-                      <td className='px-4 py-3'>
+                      <td className='px-4 sm:px-6 py-3.5'>
                         <select
                           value={a.status}
                           onChange={(e) => handleUpdateAppointment(a.id, e.target.value)}
-                          className='text-xs px-2 py-1 rounded border border-slate-300 bg-white'
+                          className='text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-medium'
                         >
                           <option value='pendiente'>Pendiente</option>
                           <option value='confirmado'>Confirmado</option>
@@ -347,16 +347,16 @@ export const AdminPanel: React.FC = () => {
 
           {/* TAB 3: ESTUDIOS */}
           {activeTab === 'results' && (
-            <div className='mt-6 overflow-x-auto'>
-              <table className='w-full text-left text-sm text-slate-600'>
-                <thead className='bg-slate-100 text-xs uppercase text-slate-700 font-bold border-b border-slate-200'>
+            <div className='mt-6 overflow-x-auto rounded-xl border border-slate-200/90'>
+              <table className='w-full min-w-[640px] text-left text-xs sm:text-sm text-slate-600'>
+                <thead className='bg-slate-50 text-[11px] sm:text-xs uppercase text-slate-700 font-bold border-b border-slate-200'>
                   <tr>
-                    <th className='px-4 py-3'>ID</th>
-                    <th className='px-4 py-3'>Estudio</th>
-                    <th className='px-4 py-3'>Bioquímico Responsable</th>
-                    <th className='px-4 py-3'>Fecha</th>
-                    <th className='px-4 py-3'>Estado</th>
-                    <th className='px-4 py-3'>Observaciones</th>
+                    <th className='px-4 sm:px-6 py-3.5'>ID</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Estudio</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Bioquímico Responsable</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Fecha</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Estado</th>
+                    <th className='px-4 sm:px-6 py-3.5'>Observaciones</th>
                   </tr>
                 </thead>
                 <tbody className='divide-y divide-slate-100'>

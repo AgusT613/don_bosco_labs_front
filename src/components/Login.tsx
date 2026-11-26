@@ -6,7 +6,7 @@ import { DataLabel } from './DataLabel'
 import { HeaderGoBack } from './HeaderGoBack'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
-import { LogIn, ShieldAlert, User, Shield, Stethoscope, ArrowRight, Lock } from 'lucide-react'
+import { LogIn, ShieldAlert, User, Shield, Stethoscope, Lock } from 'lucide-react'
 import { UserRole } from '../types'
 
 export const Login: React.FC = () => {
@@ -56,23 +56,23 @@ export const Login: React.FC = () => {
 
   return (
     <div className='min-h-screen bg-slate-50 flex flex-col justify-between'>
-      <HeaderGoBack pageSectionLabel='Portal de Acceso Don Bosco Labs' fallbackPath='/' />
+      <HeaderGoBack pageSectionLabel='Portal de Acceso' fallbackPath='/' />
 
-      <main className='flex-1 flex items-center justify-center p-4 sm:p-6'>
-        <div className='w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8 animate-fadeIn'>
-          <div className='text-center mb-6'>
-            <div className='inline-flex p-3 bg-blue-50 text-blue-600 rounded-2xl mb-3'>
-              <LogIn className='w-7 h-7' />
+      <main className='flex-1 flex items-center justify-center p-3 sm:p-6'>
+        <div className='w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200/80 p-5 sm:p-8 animate-fadeIn'>
+          <div className='text-center mb-5'>
+            <div className='inline-flex p-2.5 bg-blue-50 text-blue-600 rounded-xl mb-2.5'>
+              <LogIn className='w-6 h-6' />
             </div>
-            <h2 className='text-2xl font-bold text-slate-800 tracking-tight'>Ingresar al Sistema</h2>
-            <p className='text-sm text-slate-500 mt-1'>
+            <h2 className='text-xl sm:text-2xl font-bold text-slate-800 tracking-tight'>Ingresar al Sistema</h2>
+            <p className='text-xs sm:text-sm text-slate-500 mt-1'>
               Acceso seguro para Administradores, Profesionales y Pacientes
             </p>
           </div>
 
-          {/* Accesos rápidos de Demostración para evaluación de Roles */}
-          <div className='mb-6 p-4 bg-slate-100/80 rounded-xl border border-slate-200'>
-            <span className='block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 text-center'>
+          {/* Accesos rápidos de Demostración */}
+          <div className='mb-5 p-3.5 bg-slate-100/90 rounded-xl border border-slate-200'>
+            <span className='block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 text-center'>
               ⚡ Acceso rápido por Rol (Demostración)
             </span>
             <div className='grid grid-cols-3 gap-2'>
@@ -80,7 +80,7 @@ export const Login: React.FC = () => {
                 type='button'
                 onClick={() => handleQuickDemo('admin')}
                 disabled={isLoading}
-                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-xs font-semibold'
+                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-[11px] font-semibold'
               >
                 <Shield className='w-4 h-4 text-purple-600 mb-1' />
                 <span>Admin</span>
@@ -89,7 +89,7 @@ export const Login: React.FC = () => {
                 type='button'
                 onClick={() => handleQuickDemo('professional')}
                 disabled={isLoading}
-                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-xs font-semibold'
+                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-[11px] font-semibold'
               >
                 <Stethoscope className='w-4 h-4 text-emerald-600 mb-1' />
                 <span>Bioquímico</span>
@@ -98,7 +98,7 @@ export const Login: React.FC = () => {
                 type='button'
                 onClick={() => handleQuickDemo('patient')}
                 disabled={isLoading}
-                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-xs font-semibold'
+                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-[11px] font-semibold'
               >
                 <User className='w-4 h-4 text-blue-600 mb-1' />
                 <span>Paciente</span>
@@ -107,13 +107,13 @@ export const Login: React.FC = () => {
           </div>
 
           {errorMessage && (
-            <div className='mb-5 p-3.5 bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-2.5 text-sm animate-fadeIn'>
-              <ShieldAlert className='w-5 h-5 flex-shrink-0' />
+            <div className='mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-2 text-xs sm:text-sm animate-fadeIn'>
+              <ShieldAlert className='w-4 h-4 flex-shrink-0' />
               <span>{errorMessage}</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit(onSubmit)} className='flex flex-col gap-4'>
+          <form onSubmit={handleSubmit(onSubmit)} className='flex flex-col gap-3.5'>
             <DataLabel htmlFor='email' labelText='Correo Electrónico' errorInfo={errors.email}>
               <input
                 id='email'
@@ -144,8 +144,8 @@ export const Login: React.FC = () => {
             </button>
           </form>
 
-          <div className='mt-6 pt-5 border-t border-slate-100 text-center'>
-            <p className='text-xs text-slate-500'>
+          <div className='mt-5 pt-4 border-t border-slate-100 text-center'>
+            <p className='text-[11px] text-slate-500'>
               ¿Sos paciente y no tenés clave? Tu usuario se genera automáticamente al solicitar tu primer turno en el laboratorio.
             </p>
           </div>
