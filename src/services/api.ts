@@ -2,6 +2,26 @@ import { Appointment, LabResult, LoginResponse, User } from '../types'
 
 const API_BASE_URL = import.meta.env.VITE_API_REST_URL || 'http://localhost:8080'
 
+export class ServerUnavailableError extends Error {
+  constructor (message = 'El servidor no está disponible en este momento.') {
+    super(message)
+    this.name = 'ServerUnavailableError'
+  }
+}
+
+async function safeFetch (input: string, init?: RequestInit): Promise<Response> {
+  let res: Response
+  try {
+    res = await fetch(input, init)
+  } catch {
+    throw new ServerUnavailableError()
+  }
+  if (res.status >= 500) {
+    throw new ServerUnavailableError()
+  }
+  return res
+}
+
 const getHeaders = (token?: string | null) => {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json'
@@ -13,9 +33,26 @@ const getHeaders = (token?: string | null) => {
 }
 
 export const api = {
+  async checkHealth (): Promise<boolean> {
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/health`, {
+        method: 'GET',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(5000)
+      })
+      if (!res.ok) return false
+      const contentType = res.headers.get('content-type') || ''
+      if (!contentType.includes('application/json')) return false
+      const data = await res.json().catch(() => null)
+      return data?.status === 'ok'
+    } catch {
+      return false
+    }
+  },
+
   // Autenticación
   async login (credentials: { email: string; password: string }): Promise<LoginResponse> {
-    const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+    const res = await safeFetch(`${API_BASE_URL}/api/auth/login`, {
       method: 'POST',
       headers: getHeaders(),
       body: JSON.stringify(credentials)
@@ -47,7 +84,7 @@ export const api = {
   },
 
   async createAppointment (data: Partial<Appointment>): Promise<{ message: string; data: Appointment }> {
-    const res = await fetch(`${API_BASE_URL}/api/appointments`, {
+    const res = await safeFetch(`${API_BASE_URL}/api/appointments`, {
       method: 'POST',
       headers: getHeaders(),
       body: JSON.stringify(data)

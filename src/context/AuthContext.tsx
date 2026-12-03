@@ -1,6 +1,7 @@
-import React, { createContext, useContext, useState, useEffect } from 'react'
+import React, { createContext, useContext, useState } from 'react'
 import { User, UserRole } from '../types'
 import { api } from '../services/api'
+import { useServerStatus } from './ServerStatusContext'
 
 interface AuthContextType {
   user: User | null
@@ -27,6 +28,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return localStorage.getItem(TOKEN_KEY)
   })
   const [isLoading, setIsLoading] = useState(false)
+  const { retry: recheckServerStatus } = useServerStatus()
 
   const login = async (email: string, password: string) => {
     setIsLoading(true)
@@ -56,6 +58,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null)
     localStorage.removeItem(TOKEN_KEY)
     localStorage.removeItem(USER_KEY)
+    recheckServerStatus()
   }
 
   return (

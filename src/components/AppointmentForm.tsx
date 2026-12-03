@@ -3,13 +3,17 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { appointmentSchema, AppointmentFormData } from '../schemas/validationSchemas'
 import { DataLabel } from './DataLabel'
-import { api } from '../services/api'
+import { api, ServerUnavailableError } from '../services/api'
+import { useServerStatus } from '../context/ServerStatusContext'
+import { ServerStatusBanner } from './ServerStatusBanner'
 import { CalendarCheck2, CheckCircle2, AlertCircle } from 'lucide-react'
 
 export const AppointmentForm: React.FC = () => {
   const [isSuccess, setIsSuccess] = useState(false)
   const [apiError, setApiError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const { status, reportServerUnavailable } = useServerStatus()
+  const isWaitingForServer = status === 'checking' || status === 'waking'
 
   const {
     register,
@@ -43,6 +47,9 @@ export const AppointmentForm: React.FC = () => {
       setIsSuccess(true)
       reset()
     } catch (err: any) {
+      if (err instanceof ServerUnavailableError) {
+        reportServerUnavailable()
+      }
       setApiError(err.message || 'No se pudo registrar el turno. Verificá los datos.')
     } finally {
       setSubmitting(false)
@@ -60,6 +67,8 @@ export const AppointmentForm: React.FC = () => {
           <p className='text-xs text-slate-500'>Completá tus datos para programar tu análisis clínico</p>
         </div>
       </div>
+
+      <ServerStatusBanner className='mb-6' />
 
       {isSuccess && (
         <div className='mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-start gap-3 animate-fadeIn'>
@@ -194,10 +203,14 @@ export const AppointmentForm: React.FC = () => {
         <div className='md:col-span-2 pt-2'>
           <button
             type='submit'
-            disabled={submitting}
-            className='w-full py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold rounded-xl shadow-md transition duration-200 disabled:opacity-60 text-base'
+            disabled={submitting || isWaitingForServer}
+            className='w-full py-3.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold rounded-xl shadow-md transition duration-200 disabled:opacity-60 disabled:cursor-not-allowed text-base'
           >
-            {submitting ? 'Procesando solicitud...' : 'Confirmar Solicitud de Turno'}
+            {isWaitingForServer
+              ? 'Esperando servidor...'
+              : submitting
+                ? 'Procesando solicitud...'
+                : 'Confirmar Solicitud de Turno'}
           </button>
         </div>
       </form>

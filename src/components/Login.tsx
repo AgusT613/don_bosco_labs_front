@@ -5,14 +5,19 @@ import { loginSchema, LoginFormData } from '../schemas/validationSchemas'
 import { DataLabel } from './DataLabel'
 import { HeaderGoBack } from './HeaderGoBack'
 import { useAuth } from '../context/AuthContext'
+import { useServerStatus } from '../context/ServerStatusContext'
+import { ServerUnavailableError } from '../services/api'
+import { ServerStatusBanner } from './ServerStatusBanner'
 import { useNavigate } from 'react-router-dom'
 import { LogIn, ShieldAlert, User, Shield, Stethoscope, Lock } from 'lucide-react'
 import { UserRole } from '../types'
 
 export const Login: React.FC = () => {
   const { login, loginAsDemo, isLoading } = useAuth()
+  const { status, reportServerUnavailable } = useServerStatus()
   const navigate = useNavigate()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const isWaitingForServer = status === 'checking' || status === 'waking'
 
   const {
     register,
@@ -40,6 +45,9 @@ export const Login: React.FC = () => {
         navigate('/panel/paciente')
       }
     } catch (err: any) {
+      if (err instanceof ServerUnavailableError) {
+        reportServerUnavailable()
+      }
       setErrorMessage(err.message || 'Email o contraseña inválidos.')
     }
   }
@@ -50,7 +58,14 @@ export const Login: React.FC = () => {
       await loginAsDemo(role)
       handleRoleRedirect(role)
     } catch (err: any) {
-      setErrorMessage('Error al ingresar con la cuenta de demostración.')
+      if (err instanceof ServerUnavailableError) {
+        reportServerUnavailable()
+      }
+      setErrorMessage(
+        err instanceof ServerUnavailableError
+          ? err.message
+          : 'Error al ingresar con la cuenta de demostración.'
+      )
     }
   }
 
@@ -70,6 +85,8 @@ export const Login: React.FC = () => {
             </p>
           </div>
 
+          <ServerStatusBanner className='mb-5' />
+
           {/* Accesos rápidos de Demostración */}
           <div className='mb-5 p-3.5 bg-slate-100/90 rounded-xl border border-slate-200'>
             <span className='block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 text-center'>
@@ -79,8 +96,8 @@ export const Login: React.FC = () => {
               <button
                 type='button'
                 onClick={() => handleQuickDemo('admin')}
-                disabled={isLoading}
-                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-[11px] font-semibold'
+                disabled={isLoading || isWaitingForServer}
+                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-[11px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed'
               >
                 <Shield className='w-4 h-4 text-purple-600 mb-1' />
                 <span>Admin</span>
@@ -88,8 +105,8 @@ export const Login: React.FC = () => {
               <button
                 type='button'
                 onClick={() => handleQuickDemo('professional')}
-                disabled={isLoading}
-                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-[11px] font-semibold'
+                disabled={isLoading || isWaitingForServer}
+                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-[11px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed'
               >
                 <Stethoscope className='w-4 h-4 text-emerald-600 mb-1' />
                 <span>Bioquímico</span>
@@ -97,8 +114,8 @@ export const Login: React.FC = () => {
               <button
                 type='button'
                 onClick={() => handleQuickDemo('patient')}
-                disabled={isLoading}
-                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-[11px] font-semibold'
+                disabled={isLoading || isWaitingForServer}
+                className='flex flex-col items-center p-2 rounded-lg bg-white border border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-700 hover:text-blue-600 transition text-[11px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed'
               >
                 <User className='w-4 h-4 text-blue-600 mb-1' />
                 <span>Paciente</span>
@@ -136,11 +153,17 @@ export const Login: React.FC = () => {
 
             <button
               type='submit'
-              disabled={isLoading}
-              className='mt-2 w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold rounded-xl shadow-md transition duration-200 disabled:opacity-60 flex items-center justify-center gap-2 text-sm'
+              disabled={isLoading || isWaitingForServer}
+              className='mt-2 w-full py-3 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold rounded-xl shadow-md transition duration-200 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-sm'
             >
               <Lock className='w-4 h-4' />
-              <span>{isLoading ? 'Iniciando sesión...' : 'Ingresar al Portal'}</span>
+              <span>
+                {isWaitingForServer
+                  ? 'Esperando servidor...'
+                  : isLoading
+                    ? 'Iniciando sesión...'
+                    : 'Ingresar al Portal'}
+              </span>
             </button>
           </form>
 
